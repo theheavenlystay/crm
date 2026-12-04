@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villa Leads CRM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef4f3;--card:#fff;--ink:#12302f;--mut:#5b7776;--line:#d5e2e0;--acc:#0f766e;--acc-ink:#fff;--warn:#b7791f;--warnbg:#fdf3dc;--bad:#b42318;--badbg:#fde8e6;--ok:#17803d;--okbg:#e0f4e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c1b;--card:#152a29;--ink:#e3f1ef;--mut:#8fb0ad;--line:#25423f;--acc:#2dd4bf;--acc-ink:#05211e;--warn:#f0c26b;--warnbg:#3a2f12;--bad:#ff8f84;--badbg:#3d1a17;--ok:#6fdc93;--okbg:#14301d}}
+:root[data-theme="dark"]{--bg:#0e1c1b;--card:#152a29;--ink:#e3f1ef;--mut:#8fb0ad;--line:#25423f;--acc:#2dd4bf;--acc-ink:#05211e;--warn:#f0c26b;--warnbg:#3a2f12;--bad:#ff8f84;--badbg:#3d1a17;--ok:#6fdc93;--okbg:#14301d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:22px;margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:8px}
+button.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{font-size:24px;display:block}.stat span{font-size:12.5px;color:var(--mut)}
+.stat.d b{color:var(--bad)}.stat.t b{color:var(--warn)}
+.banner{background:var(--warnbg);border:1px solid var(--warn);border-radius:10px;padding:10px 12px;margin-bottom:12px;display:none}
+.banner.on{display:block}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.bar input{flex:2 1 160px}.bar select{flex:1 1 120px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;cursor:pointer}
+.lead h3{margin:0;font-size:16px}.lead small{color:var(--mut)}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);margin-right:4px}
+.pill.due{background:var(--badbg);color:var(--bad)}.pill.today{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}
+.acts{display:flex;gap:6px;align-items:flex-start}.acts a{text-decoration:none;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px;background:var(--card)}
+.acts a.wa{background:#1fa855;color:#fff;border-color:#1fa855}
+.rem{font-size:13.5px;color:var(--mut);grid-column:1/-1}
+.empty{padding:28px 12px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:620px;max-height:92%;overflow:auto;border-radius:14px 14px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.g .f{grid-column:1/-1}
+.tl{border-left:2px solid var(--line);margin:8px 0 8px 6px;padding-left:12px}.tl div{margin-bottom:8px;font-size:14px}.tl small{color:var(--mut);display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.note{font-size:13.5px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.lead{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🏝️ Villa leads</h1>
+<div style="display:flex;gap:6px"><button id="bell">Enable alerts</button><button class="p" id="addBtn">+ New lead</button></div></header>
+<div id="banner" class="banner"></div>
+<div class="stats" id="stats"></div>
+<div class="tabs" id="tabs">
+<button data-t="today" class="on">Follow-ups</button><button data-t="all">All leads</button><button data-t="daily">Daily data</button><button data-t="wa">WhatsApp</button>
+</div>
+<div id="view"></div>
+</div>
+
+<div class="ov" id="ov"><div class="panel" id="panel"></div></div>
+
+<script>
+(function(){
+var KEY="villa_crm_v1",STAT=["New","Contacted","Site visit","Negotiation","Confirmed","Lost"],SRC=["WhatsApp","Call","Instagram","Website","Referral"];
+var leads=[],tab="today",q="",fs="",editing=null,alerted={};
+try{leads=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){leads=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(leads))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function dkey(d){var x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
+function fmt(d){return d?new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):""}
+function phone(p){var d=String(p||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return d}
+function open_(l){return l.status!=="Confirmed"&&l.status!=="Lost"}
+function isDue(l){return open_(l)&&l.next&&new Date(l.next)<=new Date()}
+function isToday(l){return open_(l)&&l.next&&dkey(l.next)===dkey(new Date())}
+function waLink(l){var m="Hello "+l.name+", thank you for your interest in "+(l.villa||"our villa")+(l.checkin?" for "+l.checkin:"")+". Please let me know a good time to talk.";return "https://wa.me/"+phone(l.phone)+"?text="+encodeURIComponent(m)}
+function inH(h){var d=new Date(Date.now()+h*3600000);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+
+function stats(){
+var due=leads.filter(isDue).length,tod=leads.filter(function(l){return isToday(l)&&!isDue(l)}).length;
+var nw=leads.filter(function(l){return dkey(l.created)===dkey(new Date())}).length,cf=leads.filter(function(l){return l.status==="Confirmed"}).length;
+$("stats").innerHTML='<div class="stat d"><b>'+due+'</b><span>Overdue calls</span></div><div class="stat t"><b>'+tod+'</b><span>Later today</span></div><div class="stat"><b>'+nw+'</b><span>New leads today</span></div><div class="stat"><b>'+cf+'</b><span>Confirmed bookings</span></div>';
+var b=$("banner"),dl=leads.filter(isDue);
+if(dl.length){b.className="banner on";b.innerHTML="<b>"+dl.length+" follow-up call"+(dl.length>1?"s":"")+" due:</b> "+dl.slice(0,4).map(function(l){return esc(l.name)}).join(", ")+(dl.length>4?"…":"")}else b.className="banner"}
+
+function card(l){
+var tag=isDue(l)?'<span class="pill due">Call due '+fmt(l.next)+'</span>':l.next&&open_(l)?'<span class="pill '+(isToday(l)?"today":"")+'">Call '+fmt(l.next)+'</span>':"";
+var last=l.remarks&&l.remarks.length?l.remarks[l.remarks.length-1].text:"";
+return '<div class="lead" data-id="'+l.id+'"><div><h3>'+esc(l.name)+'</h3><small>'+esc(l.phone)+(l.villa?" · "+esc(l.villa):"")+(l.checkin?" · "+esc(l.checkin)+(l.checkout?" to "+esc(l.checkout):""):"")+'</small><div style="margin-top:4px"><span class="pill'+(l.status==="Confirmed"?" ok":"")+'">'+l.status+'</span><span class="pill">'+esc(l.source)+'</span>'+tag+'</div></div><div class="acts"><a href="tel:+'+phone(l.phone)+'">Call</a><a class="wa" target="_blank" rel="noopener" href="'+waLink(l)+'">WhatsApp</a></div>'+(last?'<div class="rem">Last remark: '+esc(last)+'</div>':"")+'</div>'}
+
+function render(){
+stats();
+document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
+var v=$("view"),h="";
+if(tab==="today"||tab==="all"){
+var list=leads.slice();
+if(tab==="today")list=list.filter(function(l){return isDue(l)||isToday(l)});
+else{
+h+='<div class="bar"><input id="q" placeholder="Search name, phone, villa" value="'+esc(q)+'"><select id="fs"><option value="">All statuses</option>'+STAT.map(function(s){return'<option'+(fs===s?" selected":"")+'>'+s+'</option>'}).join("")+'</select></div>';
+var qq=q.toLowerCase();
+list=list.filter(function(l){return(!fs||l.status===fs)&&(!qq||(l.name+l.phone+(l.villa||"")).toLowerCase().indexOf(qq)>-1)})}
+list.sort(function(a,b){return tab==="today"?(a.next||"").localeCompare(b.next||""):b.created-a.created});
+h+=list.length?list.map(card).join(""):'<div class="empty">'+(tab==="today"?"No follow-up calls due today. Add a lead or set a next call date on one.":"No leads yet. Tap “+ New lead” or use the WhatsApp tab to add numbers fast.")+'</div>'}
+else if(tab==="daily"){
+var days={};
+leads.forEach(function(l){var k=dkey(l.created);(days[k]=days[k]||{n:0,r:0,c:0}).n++;if(l.status==="Confirmed")days[k].c++;
+(l.remarks||[]).forEach(function(r){var k2=dkey(r.t);(days[k2]=days[k2]||{n:0,r:0,c:0}).r++})});
+var ks=Object.keys(days).sort().reverse().slice(0,30);
+h+=ks.length?'<div class="scroll"><table><tr><th>Date</th><th>New leads</th><th>Calls/remarks logged</th><th>Confirmed (from that day’s leads)</th></tr>'+ks.map(function(k){return'<tr><td>'+k+'</td><td>'+days[k].n+'</td><td>'+days[k].r+'</td><td>'+days[k].c+'</td></tr>'}).join("")+'</table></div>':'<div class="empty">Daily numbers appear here as you add leads and remarks.</div>';
+h+='<div class="note" style="margin-top:10px"><b>Backup</b><br>Data is stored in this browser only. Copy the text below to keep a backup, or paste a backup and restore.<textarea id="bk" rows="3" style="margin:6px 0"></textarea><button id="bkGet">Show backup</button> <button id="bkSet">Restore from text</button></div>'}
+else{
+h='<div class="note"><b>Add WhatsApp enquiries in seconds</b><br>Paste one per line as <i>Name, number</i> (or just a number). Each becomes a new lead with a follow-up call set for 1 hour from now.</div><textarea id="wl" rows="5" placeholder="Rahul Shah, 98200 12345&#10;+91 99887 76655"></textarea><div style="margin:8px 0"><button class="p" id="wlGo">Add to CRM</button></div>'+
+'<div class="note"><b>Automatic sync from WhatsApp</b><br>A web page can’t read your WhatsApp chats by itself. To get every new number into the CRM automatically, you need the WhatsApp Business Platform (Cloud API) sending messages to a small server that saves them as leads. Until that is set up, the one-tap WhatsApp button on every lead opens the chat with a ready message, and the box above handles bulk adds.</div>'}
+v.innerHTML=h}
+
+function panel(id){
+var l=id?leads.filter(function(x){return x.id===id})[0]:null;editing=id;
+l=l||{name:"",phone:"",villa:"",checkin:"",checkout:"",guests:"",budget:"",source:"WhatsApp",status:"New",next:inH(2),remarks:[]};
+function opt(a,v){return a.map(function(s){return'<option'+(s===v?" selected":"")+'>'+s+'</option>'}).join("")}
+$("panel").innerHTML='<h2 style="margin:0 0 10px;font-size:18px">'+(id?esc(l.name):"New lead")+'</h2><div class="g">'+
+'<div><label>Name</label><input id="f_name" value="'+esc(l.name)+'"></div><div><label>Phone</label><input id="f_phone" inputmode="tel" value="'+esc(l.phone)+'"></div>'+
+'<div><label>Villa</label><input id="f_villa" value="'+esc(l.villa)+'"></div><div><label>Guests</label><input id="f_guests" inputmode="numeric" value="'+esc(l.guests)+'"></div>'+
+'<div><label>Check-in</label><input type="date" id="f_checkin" value="'+esc(l.checkin)+'"></div><div><label>Check-out</label><input type="date" id="f_checkout" value="'+esc(l.checkout)+'"></div>'+
+'<div><label>Budget (₹)</label><input id="f_budget" inputmode="numeric" value="'+esc(l.budget)+'"></div><div><label>Source</label><select id="f_source">'+opt(SRC,l.source)+'</select></div>'+
+'<div><label>Status</label><select id="f_status">'+opt(STAT,l.status)+'</select></div><div><label>Next follow-up call</label><input type="datetime-local" id="f_next" value="'+esc(l.next)+'"></div>'+
+'<div class="f"><label>Add remark (what was discussed)</label><textarea id="f_rem" rows="2"></textarea></div></div>'+
+(l.remarks.length?'<label>Remarks history</label><div class="tl">'+l.remarks.slice().reverse().map(function(r){return'<div><small>'+fmt(r.t)+'</small>'+esc(r.text)+'</div>'}).join("")+'</div>':"")+
+'<div style="display:flex;gap:8px;justify-content:space-between;margin-top:8px"><div>'+(id?'<button id="del" style="color:var(--bad)">Delete</button>':"")+'</div><div style="display:flex;gap:8px"><button id="cx">Close</button><button class="p" id="sv">Save lead</button></div></div>';
+$("ov").classList.add("on")}
+function closeP(){$("ov").classList.remove("on");editing=null}
+
+function addLead(o){var l={id:uid(),name:"",phone:"",villa:"",checkin:"",checkout:"",guests:"",budget:"",source:"WhatsApp",status:"New",next:inH(1),created:Date.now(),remarks:[]};for(var k in o)l[k]=o[k];leads.push(l);return l}
+
+document.addEventListener("click",function(e){
+var t=e.target;
+if(t.closest("#tabs button")){tab=t.closest("#tabs button").dataset.t;render();return}
+if(t.id==="addBtn"){panel(null);return}
+if(t.id==="cx"||t===$("ov")){closeP();return}
+if(t.id==="sv"){
+var g=function(k){return $("f_"+k).value.trim()};
+if(!g("name")&&!g("phone")){$("f_name").focus();return}
+var l=editing?leads.filter(function(x){return x.id===editing})[0]:addLead({});
+["name","phone","villa","guests","checkin","checkout","budget","source","status","next"].forEach(function(k){l[k]=g(k)});
+if(!l.name)l.name=l.phone;
+var r=g("rem");if(r)l.remarks.push({t:Date.now(),text:r});
+delete alerted[l.id];save();closeP();render();return}
+if(t.id==="del"){var b=t;if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Tap again to delete";return}
+leads=leads.filter(function(x){return x.id!==editing});save();closeP();render();return}
+if(t.id==="wlGo"){
+var n=0;$("wl").value.split("\n").forEach(function(line){
+line=line.trim();if(!line)return;var m=line.match(/^(.*?)[,\-:]?\s*(\+?[\d][\d\s\-]{8,})$/);
+var nm=m?m[1].trim():"",ph=m?m[2].trim():"";if(!ph)return;
+if(leads.some(function(x){return phone(x.phone)===phone(ph)}))return;
+addLead({name:nm||ph,phone:ph,source:"WhatsApp"});n++});
+save();$("wl").value="";tab="today";render();return}
+if(t.id==="bkGet"){$("bk").value=JSON.stringify(leads);$("bk").select();try{navigator.clipboard.writeText($("bk").value)}catch(x){}return}
+if(t.id==="bkSet"){try{var a=JSON.parse($("bk").value);if(Array.isArray(a)){leads=a;save();render()}}catch(x){$("bk").value="That text isn’t a valid backup."}return}
+if(t.id==="bell"){
+if(!("Notification" in window)){t.textContent="Alerts not supported";return}
+Notification.requestPermission().then(function(p){t.textContent=p==="granted"?"Alerts on":"Alerts blocked"})
+return}
+if(t.closest("a"))return;
+var c=t.closest(".lead");if(c)panel(c.dataset.id)});
+document.addEventListener("input",function(e){
+if(e.target.id==="q"){q=e.target.value;var p=e.target.selectionStart;render();var i=$("q");i.focus();i.setSelectionRange(p,p)}});
+document.addEventListener("change",function(e){if(e.target.id==="fs"){fs=e.target.value;render()}});
+
+function tick(){
+leads.filter(isDue).forEach(function(l){
+if(alerted[l.id]===l.next)return;alerted[l.id]=l.next;
+if("Notification" in window&&Notification.permission==="granted"){try{new Notification("Follow-up call: "+l.name,{body:(l.villa||"Villa enquiry")+" · "+l.phone})}catch(x){}}});
+stats()}
+if("Notification" in window&&Notification.permission==="granted")$("bell").textContent="Alerts on";
+render();tick();setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
